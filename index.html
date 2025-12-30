@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Performance Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+  <h1 class="text-2xl font-bold mb-6 text-center">Employee Performance Dashboard</h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <!-- Salary Analytics -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="font-semibold mb-2">Salary Analytics</h2>
+      <canvas id="salaryChart" class="w-full h-64"></canvas>
+    </div>
+
+    <!-- Department-wise Employees -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="font-semibold mb-2">Department-wise Employees</h2>
+      <canvas id="departmentChart" class="w-full h-64"></canvas>
+    </div>
+
+    <!-- Performance Score Analysis -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="font-semibold mb-2">Performance Score Analysis</h2>
+      <canvas id="performanceChart" class="w-full h-64"></canvas>
+    </div>
+
+    <!-- Joining Date Analysis -->
+    <div class="bg-white p-4 rounded shadow">
+      <h2 class="font-semibold mb-2">Joining Date Analysis</h2>
+      <canvas id="joiningDateChart" class="w-full h-64"></canvas>
+    </div>
+
+  </div>
+
+  <script>
+    const employees = [
+      { EmployeeID:"E101", Name:"Rahul", Department:"Engineering", JoiningDate:"2022-03-15", MonthlySalary:75000, PerformanceScore:8.5 },
+      { EmployeeID:"E102", Name:"Priya", Department:"Marketing", JoiningDate:"2021-06-20", MonthlySalary:65000, PerformanceScore:7.8 },
+      { EmployeeID:"E103", Name:"Arjun", Department:"Sales", JoiningDate:"2023-01-10", MonthlySalary:55000, PerformanceScore:8.9 },
+      { EmployeeID:"E104", Name:"Meena", Department:"HR", JoiningDate:"2020-09-05", MonthlySalary:60000, PerformanceScore:7.5 },
+      { EmployeeID:"E105", Name:"Karthik", Department:"Engineering", JoiningDate:"2022-11-01", MonthlySalary:80000, PerformanceScore:9.2 },
+      { EmployeeID:"E106", Name:"Anita", Department:"Sales", JoiningDate:"2021-04-18", MonthlySalary:58000, PerformanceScore:8.1 },
+      { EmployeeID:"E107", Name:"Vijay", Department:"Marketing", JoiningDate:"2023-02-12", MonthlySalary:62000, PerformanceScore:7.9 },
+    ];
+
+    // Salary Analytics
+    new Chart(document.getElementById('salaryChart'), {
+      type: 'bar',
+      data: {
+        labels: employees.map(e => e.Name),
+        datasets: [{
+          label: 'Monthly Salary',
+          data: employees.map(e => e.MonthlySalary),
+          backgroundColor: 'rgba(99, 102, 241, 0.7)',
+          borderColor: 'rgba(99, 102, 241, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    // Department-wise Employees
+    const deptCount = {};
+    employees.forEach(e => { deptCount[e.Department] = (deptCount[e.Department] || 0) + 1; });
+    new Chart(document.getElementById('departmentChart'), {
+      type: 'pie',
+      data: {
+        labels: Object.keys(deptCount),
+        datasets: [{
+          label: 'Employees per Department',
+          data: Object.values(deptCount),
+          backgroundColor: ['#6366F1','#F59E0B','#10B981','#EF4444']
+        }]
+      },
+      options: { responsive: true }
+    });
+
+    // Performance Score Analysis
+    new Chart(document.getElementById('performanceChart'), {
+      type: 'line',
+      data: {
+        labels: employees.map(e => e.Name),
+        datasets: [{
+          label: 'Performance Score',
+          data: employees.map(e => e.PerformanceScore),
+          backgroundColor: 'rgba(16, 185, 129, 0.4)',
+          borderColor: 'rgba(16, 185, 129, 1)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { responsive: true, scales: { y: { beginAtZero: true, max: 10 } } }
+    });
+
+    // Joining Date Analysis
+    const sortedEmployees = [...employees].sort((a,b) => new Date(a.JoiningDate) - new Date(b.JoiningDate));
+    new Chart(document.getElementById('joiningDateChart'), {
+      type: 'line',
+      data: {
+        labels: sortedEmployees.map(e => e.JoiningDate),
+        datasets: [{
+          label: 'Monthly Salary Over Time',
+          data: sortedEmployees.map(e => e.MonthlySalary),
+          backgroundColor: 'rgba(99, 102, 241, 0.3)',
+          borderColor: 'rgba(99, 102, 241, 1)',
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: { responsive: true }
+    });
+  </script>
+</body>
+</html>
